@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTM Link Builder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="" width="20" height="20">
+        <h1 id="appTitle">UTM Link Builder</h1>
+      </div>
+      <button id="langBtn" class="ghost pill" type="button" title="Switch language">ع</button>
+    </header>
+
+    <main>
+      <label class="lbl" for="url" id="lblUrl">Page URL</label>
+      <input id="url" class="field" type="text" dir="ltr" spellcheck="false" placeholder="https://example.com/landing">
+
+      <div class="grid2">
+        <div>
+          <label class="lbl" for="source" id="lblSource">Source</label>
+          <select id="source" class="field"></select>
+          <input id="sourceCustom" class="field custom" type="text" dir="ltr" spellcheck="false" placeholder="utm_source" hidden>
+        </div>
+        <div>
+          <label class="lbl" for="medium" id="lblMedium">Medium</label>
+          <select id="medium" class="field"></select>
+          <input id="mediumCustom" class="field custom" type="text" dir="ltr" spellcheck="false" placeholder="utm_medium" hidden>
+        </div>
+      </div>
+
+      <label class="lbl" for="campaign" id="lblCampaign">Campaign</label>
+      <input id="campaign" class="field" type="text" dir="ltr" spellcheck="false" list="campaignList" placeholder="ramadan_offer">
+      <datalist id="campaignList"></datalist>
+
+      <button id="buildBtn" class="primary" type="button">Build link</button>
+      <p id="error" class="error" hidden></p>
+
+      <section id="resultBox" class="result" hidden>
+        <label class="lbl" for="out" id="lblResult">Your tagged link</label>
+        <div class="resultRow">
+          <input id="out" class="field mono" type="text" dir="ltr" readonly>
+          <button id="copyBtn" class="primary copy" type="button">Copy</button>
+        </div>
+      </section>
+
+      <section class="history">
+        <div class="histHead">
+          <span id="lblRecent">Recent links</span>
+          <button id="clearBtn" class="ghost small" type="button">Clear</button>
+        </div>
+        <ul id="histList" class="histList"></ul>
+        <p id="histEmpty" class="empty">No links yet.</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="footNote">Runs offline. Nothing leaves your browser.</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
